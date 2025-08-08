@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Contrato - Rádio Dinâmica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.4.0/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.7/dist/signature_pad.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <!-- Header -->
+    <header class="navbar bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg">
+        <div class="navbar-start">
+            <i class="fas fa-radio text-2xl mr-3"></i>
+            <h1 class="text-xl font-bold">Rádio Dinâmica - Gerador de Contratos</h1>
+        </div>
+        <div class="navbar-end">
+            <div class="badge badge-accent">Encontro de Violeiros</div>
+        </div>
+    </header>
+
+    <div class="container mx-auto p-6 max-w-6xl">
+        <div class="grid lg:grid-cols-2 gap-8">
+            <!-- Formulário -->
+            <div class="card bg-white shadow-xl">
+                <div class="card-body">
+                    <h2 class="card-title text-2xl mb-6 text-blue-700">
+                        <i class="fas fa-file-contract mr-2"></i>
+                        Dados do Contrato
+                    </h2>
+
+                    <form id="contractForm" class="space-y-4">
+                        <!-- Informações do Programa -->
+                        <div class="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-500">
+                            <h3 class="font-semibold text-blue-800 mb-3">
+                                <i class="fas fa-microphone mr-2"></i>
+                                Programa: Encontro de Violeiros
+                            </h3>
+                            <div class="text-sm text-blue-600">
+                                <p><i class="fas fa-calendar mr-2"></i>Domingo das 09:00 às 13:00h</p>
+                                <p><i class="fas fa-user mr-2"></i>Apresentação: Ancelmo Mendes</p>
+                            </div>
+                        </div>
+
+                        <!-- Dados do Cliente -->
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="form-control">
+                                <label class="label">
+                                    <span class="label-text font-semibold">Nome Fantasia</span>
+                                </label>
+                                <input type="text" id="nomeFantasia" class="input input-bordered focus:input-primary" placeholder="Digite o nome fantasia">
+                            </div>
+
+                            <div class="form-control">
+                                <label class="label">
+                                    <span class="label-text font-semibold">Nome do Cliente</span>
+                                </label>
+                                <input type="text" id="nomeCliente" class="input input-bordered focus:input-primary" placeholder="Digite o nome completo">
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="form-control">
+                                <label class="label">
+                                    <span class="label-text font-semibold">CPF/CNPJ</span>
+                                </label>
+                                <input type="text" id="cpfCnpj" class="input input-bordered focus:input-primary" placeholder="000.000.000-00">
+                            </div>
+
+                            <div class="form-control">
+                                <label class="label">
+                                    <span class="label-text font-semibold">Cidade</span>
+                                </label>
+                                <input type="text" id="cidade" class="input input-bordered focus:input-primary" placeholder="Digite a cidade">
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="form-control">
+                                <label class="label">
+                                    <span class="label-text font-semibold">WhatsApp</span>
+                                </label>
+                                <input type="tel" id="whatsapp" class="input input-bordered focus:input-primary" placeholder="(00) 00000-0000">
+                            </div>
+
+                            <div class="form-control">
+                                <label class="label">
+                                    <span class="label-text font-semibold">Valor (R$)</span>
+                                </label>
+                                <input type="text" id="valor" class="input input-bordered focus:input-primary" placeholder="0,00">
+                            </div>
+                        </div>
+
+                        <!-- Período -->
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="form-control">
+                                <label class="label">
+                                    <span class="label-text font-semibold">Período (De)</span>
+                                </label>
+                                <input type="date" id="periodoInicio" class="input input-bordered focus:input-primary">
+                            </div>
+
+                            <div class="form-control">
+                                <label class="label">
+                                    <span class="label-text font-semibold">Período (Até)</span>
+                                </label>
+                                <input type="date" id="periodoFim" class="input input-bordered focus:input-primary">
+                            </div>
+                        </div>
+
+                        <!-- Spots -->
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="form-control">
+                                <label class="label">
+                                    <span class="label-text font-semibold">Quantidade de Spots</span>
+                                </label>
+                                <input type="number" id="qtdSpots" class="input input-bordered focus:input-primary" placeholder="0" min="0">
+                            </div>
+
+                            <div class="form-control">
+                                <label class="label">
+                                    <span class="label-text font-semibold">Tipo</span>
+                                </label>
+                                <div class="flex gap-4 mt-2">
+                                    <label class="label cursor-pointer">
+                                        <input type="radio" name="tipoSpot" value="Gravado" class="radio radio-primary" checked>
+                                        <span class="label-text ml-2">Gravado</span>
+                                    </label>
+                                    <label class="label cursor-pointer">
+                                        <input type="radio" name="tipoSpot" value="Testemunhal" class="radio radio-primary">
+                                        <span class="label-text ml-2">Testemunhal</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Observações -->
+                        <div class="form-control">
+                            <label class="label">
+                                <span class="label-text font-semibold">Observações</span>
+                            </label>
+                            <textarea id="observacoes" class="textarea textarea-bordered focus:textarea-primary h-24" placeholder="Digite observações adicionais..."></textarea>
+                        </div>
+
+                        <!-- Assinatura Digital -->
+                        <div class="form-control">
+                            <label class="label">
+                                <span class="label-text font-semibold">Assinatura do Cliente</span>
+                            </label>
+                            <div class="border-2 border-dashed border-gray-300 rounded-lg p-4">
+                                <canvas id="signature-pad" class="w-full h-32 bg-white rounded border"></canvas>
+                                <div class="flex gap-2 mt-2">
+                                    <button type="button" id="clear-signature" class="btn btn-sm btn-outline">
+                                        <i class="fas fa-eraser mr-1"></i>Limpar
+                                    </button>
+                                    <span class="text-xs text-gray-500 flex items-center">
+                                        <i class="fas fa-info-circle mr-1"></i>Assine no campo acima
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Botões de Ação -->
+                        <div class="flex gap-4 pt-6">
+                            <button type="button" id="generateContract" class="btn btn-primary flex-1">
+                                <i class="fas fa-file-alt mr-2"></i>Gerar Contrato
+                            </button>
+                            <button type="button" id="downloadPDF" class="btn btn-success" disabled>
+                                <i class="fas fa-download mr-2"></i>Download PDF
+                            </button>
+                            <button type="button" id="clearForm" class="btn btn-outline">
+                                <i class="fas fa-trash mr-2"></i>Limpar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Preview do Contrato -->
+            <div class="card bg-white shadow-xl">
+                <div class="card-body">
+                    <h2 class="card-title text-2xl mb-6 text-green-700">
+                        <i class="fas fa-eye mr-2"></i>
+                        Preview do Contrato
+                    </h2>
+
+                    <div id="contract-preview" class="bg-white p-8 border rounded-lg min-h-96">
+                        <div class="text-center text-gray-500 flex items-center justify-center h-full">
+                            <div>
+                                <i class="fas fa-file-contract text-6xl mb-4 opacity-20"></i>
+                                <p>Preencha os dados para visualizar o contrato</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Sucesso -->
+    <dialog id="success-modal" class="modal">
+        <div class="modal-box">
+            <div class="text-center">
+                <i class="fas fa-check-circle text-6xl text-success mb-4"></i>
+                <h3 class="font-bold text-lg">Contrato Gerado com Sucesso!</h3>
+                <p class="py-4">O contrato foi gerado e está pronto para download.</p>
+            </div>
+            <div class="modal-action justify-center">
+                <button class="btn btn-primary" onclick="document.getElementById('success-modal').close()">OK</button>
+            </div>
+        </div>
+    </dialog>
+
+    <script>
+        // Inicialização do Signature Pad
+        const canvas = document.getElementById('signature-pad');
+        const signaturePad = new SignaturePad(canvas, {
+            backgroundColor: 'rgba(255, 255, 255, 0)',
+            penColor: 'rgb(0, 0, 0)'
+        });
+
+        // Ajustar canvas
+        function resizeCanvas() {
+            const ratio = Math.max(window.devicePixelRatio || 1, 1);
+            canvas.width = canvas.offsetWidth * ratio;
+            canvas.height = canvas.offsetHeight * ratio;
+            canvas.getContext("2d").scale(ratio, ratio);
+            signaturePad.clear();
+        }
+
+        window.addEventListener("resize", resizeCanvas);
+        resizeCanvas();
+
+        // Limpar assinatura
+        document.getElementById('clear-signature').addEventListener('click', () => {
+            signaturePad.clear();
+        });
+
+        // Máscaras para inputs
+        document.getElementById('cpfCnpj').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length <= 11) {
+                value = value.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4');
+            } else {
+                value = value.replace(/(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})/, '$1.$2.$3/$4-$5');
+            }
+            e.target.value = value;
+        });
+
+        document.getElementById('whatsapp').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            value = value.replace(/(\d{2})(\d{5})(\d{4})/, '($1) $2-$3');
+            e.target.value = value;
+        });
+
+        document.getElementById('valor').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            value = (value / 100).toLocaleString('pt-BR', {
+                minimumFractionDigits: 2
+            });
+            e.target.value = value;
+        });
+
+        // Função para formatar data
+        function formatDate(dateString) {
+            if (!dateString) return '';
+            const date = new Date(dateString + 'T00:00:00');
+            return date.toLocaleDateString('pt-BR');
+        }
+
+        // Gerar contrato
+        document.getElementById('generateContract').addEventListener('click', function() {
+            const formData = {
+                nomeFantasia: document.getElementById('nomeFantasia').value,
+                nomeCliente: document.getElementById('nomeCliente').value,
+                cpfCnpj: document.getElementById('cpfCnpj').value,
+                cidade: document.getElementById('cidade').value,
+                whatsapp: document.getElementById('whatsapp').value,
+                valor: document.getElementById('valor').value,
+                periodoInicio: formatDate(document.getElementById('periodoInicio').value),
+                periodoFim: formatDate(document.getElementById('periodoFim').value),
+                qtdSpots: document.getElementById('qtdSpots').value,
+                tipoSpot: document.querySelector('input[name="tipoSpot"]:checked').value,
+                observacoes: document.getElementById('observacoes').value
+            };
+
+            const contractHTML = `
+                <div class="contract-content" style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
+                    <div style="text-align: center; margin-bottom: 30px; border-bottom: 3px solid #2563eb; padding-bottom: 20px;">
+                        <h1 style="color: #2563eb; margin-bottom: 10px;">RÁDIO DINÂMICA DE COMUNICAÇÕES</h1>
+                        <h2 style="color: #1e40af; font-size: 18px;">CONTRATO DE PUBLICIDADE</h2>
+                        <p style="font-weight: bold; color: #059669;">Programa: Encontro de Violeiros</p>
+                        <p>Domingo das 09:00 às 13:00h - Apresentação: Ancelmo Mendes</p>
+                    </div>
+
+                    <div style="margin-bottom: 25px;">
+                        <h3 style="color: #2563eb; border-bottom: 2px solid #e5e7eb; padding-bottom: 5px;">DADOS DO CLIENTE</h3>
+                        <table style="width: 100%; margin-top: 15px;">
+                            <tr>
+                                <td style="padding: 8px; font-weight: bold; width: 30%;">Nome Fantasia:</td>
+                                <td style="padding: 8px; border-bottom: 1px solid #ccc;">${formData.nomeFantasia}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px; font-weight: bold;">Nome do Cliente:</td>
+                                <td style="padding: 8px; border-bottom: 1px solid #ccc;">${formData.nomeCliente}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px; font-weight: bold;">CPF/CNPJ:</td>
+                                <td style="padding: 8px; border-bottom: 1px solid #ccc;">${formData.cpfCnpj}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px; font-weight: bold;">Cidade:</td>
+                                <td style="padding: 8px; border-bottom: 1px solid #ccc;">${formData.cidade}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px; font-weight: bold;">WhatsApp:</td>
+                                <td style="padding: 8px; border-bottom: 1px solid #ccc;">${formData.whatsapp}</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div style="margin-bottom: 25px;">
+                        <h3 style="color: #2563eb; border-bottom: 2px solid #e5e7eb; padding-bottom: 5px;">DETALHES DO CONTRATO</h3>
+                        <table style="width: 100%; margin-top: 15px;">
+                            <tr>
+                                <td style="padding: 8px; font-weight: bold; width: 30%;">Período (De):</td>
+                                <td style="padding: 8px; border-bottom: 1px solid #ccc;">${formData.periodoInicio}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px; font-weight: bold;">Período (Até):</td>
+                                <td style="padding: 8px; border-bottom: 1px solid #ccc;">${formData.periodoFim}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px; font-weight: bold;">Valor:</td>
+                                <td style="padding: 8px; border-bottom: 1px solid #ccc; color: #059669; font-weight: bold;">R$ ${formData.valor}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px; font-weight: bold;">Quantidade de Spots:</td>
+                                <td style="padding: 8px; border-bottom: 1px solid #ccc;">${formData.qtdSpots}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px; font-weight: bold;">Tipo:</td>
+                                <td style="padding: 8px; border-bottom: 1px solid #ccc;">
+                                    <span style="background: #dbeafe; color: #1e40af; padding: 2px 8px; border-radius: 4px;">${formData.tipoSpot}</span>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div style="background: #fef3c7; border: 1px solid #f59e0b; border-radius: 8px; padding: 15px; margin-bottom: 25px;">
+                        <p style="margin: 0; color: #92400e; font-weight: bold;">
+                            ⚠️ CLÁUSULA DE RENOVAÇÃO: Caso o cliente não solicite o cancelamento 30 dias antes do término, 
+                            o contrato será renovado automaticamente.
+                        </p>
+                    </div>
+
+                    ${formData.observacoes ? `
+                        <div style="margin-bottom: 25px;">
+                            <h3 style="color: #2563eb; border-bottom: 2px solid #e5e7eb; padding-bottom: 5px;">OBSERVAÇÕES</h3>
+                            <div style="background: #f9fafb; padding: 15px; border-radius: 8px; margin-top: 15px;">
+                                ${formData.observacoes.replace(/\n/g, '<br>')}
+                            </div>
+                        </div>
+                    ` : ''}
+
+                    <div style="margin-top: 50px;">
+                        <h3 style="color: #2563eb; border-bottom: 2px solid #e5e7eb; padding-bottom: 5px;">ASSINATURAS</h3>
+                        <div style="display: flex; justify-content: space-between; margin-top: 40px;">
+                            <div style="text-align: center; width: 45%;">
+                                <div style="border-bottom: 2px solid #333; margin-bottom: 10px; height: 60px; display: flex; align-items: end; justify-content: center;">
+                                    <span style="font-weight: bold;">Ancelmo Mendes</span>
+                                </div>
+                                <p style="font-weight: bold; margin: 0;">Rádio Dinâmica de Comunicações</p>
+                            </div>
+                            <div style="text-align: center; width: 45%;">
+                                <div id="client-signature-area" style="border-bottom: 2px solid #333; margin-bottom: 10px; height: 60px;">
+                                    ${signaturePad.isEmpty() ? '' : `<img src="${signaturePad.toDataURL()}" style="max-height: 60px; max-width: 100%;" />`}
+                                </div>
+                                <p style="font-weight: bold; margin: 0;">Assinatura do Cliente</p>
+                                <p style="margin: 5px 0 0 0; font-size: 12px;">${formData.nomeCliente}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid #e5e7eb; color: #6b7280; font-size: 12px;">
+                        <p>Contrato gerado em ${new Date().toLocaleDateString('pt-BR')} às ${new Date().toLocaleTimeString('pt-BR')}</p>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('contract-preview').innerHTML = contractHTML;
+            document.getElementById('downloadPDF').disabled = false;
+            document.getElementById('success-modal').showModal();
+        });
+
+        // Download PDF
+        document.getElementById('downloadPDF').addEventListener('click', function() {
+            const element = document.getElementById('contract-preview');
+            const nomeCliente = document.getElementById('nomeCliente').value || 'Cliente';
+            const filename = `Contrato_RadioDinamica_${nomeCliente.replace(/\s+/g, '_')}_${new Date().toLocaleDateString('pt-BR').replace(/\//g, '-')}.pdf`;
+
+            const opt = {
+                margin: 1,
+                filename: filename,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+            };
+
+            html2pdf().set(opt).from(element).save();
+        });
+
+        // Limpar formulário
+        document.getElementById('clearForm').addEventListener('click', function() {
+            if (confirm('Tem certeza que deseja limpar todos os dados?')) {
+                document.getElementById('contractForm').reset();
+                signaturePad.clear();
+                document.getElementById('contract-preview').innerHTML = `
+                    <div class="text-center text-gray-500 flex items-center justify-center h-full">
+                        <div>
+                            <i class="fas fa-file-contract text-6xl mb-4 opacity-20"></i>
+                            <p>Preencha os dados para visualizar o contrato</p>
+                        </div>
+                    </div>
+                `;
+                document.getElementById('downloadPDF').disabled = true;
+            }
+        });
+
+        // Auto-preview enquanto digita
+        const inputs = document.querySelectorAll('#contractForm input, #contractForm textarea, #contractForm select');
+        inputs.forEach(input => {
+            input.addEventListener('input', () => {
+                // Pequeno delay para evitar muitas atualizações
+                clearTimeout(window.previewTimeout);
+                window.previewTimeout = setTimeout(() => {
+                    if (document.getElementById('nomeCliente').value || document.getElementById('nomeFantasia').value) {
+                        document.getElementById('generateContract').click();
+                    }
+                }, 1000);
+            });
+        });
+    </script>
+</body>
+</html>
